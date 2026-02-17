@@ -62,7 +62,13 @@ IBM AltoroJ
 	                	 command = "cat '" + path + "/" + content +"'";
 	                 }
 
-	                 Process proc = Runtime.getRuntime().exec(new String[] {shell, shellarg, command});
+	                                  // Add sanitation/validation logic for 'path' and 'content' here
+                 if (!path.matches("^[a-zA-Z0-9./_-]+$") || !content.matches("^[a-zA-Z0-9./_-]+$")) {
+                     // TODO: Replace placeholder validation with production-grade sanitization
+                     throw new IllegalArgumentException("Invalid input");
+                 }
+                 ProcessBuilder pb = new ProcessBuilder(shell, shellarg, command);
+                 Process proc = pb.start();
 	                 InputStream is = null;
 	                 int exitVal = 0;
 	                 try
