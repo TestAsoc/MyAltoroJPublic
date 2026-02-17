@@ -9,9 +9,22 @@
   </style>
   <script>
 
-    function go() {
+    function validateUrl(url) {
+        // Create an anchor element to parse the URL
+        var parser = document.createElement('a');
+        parser.href = url;
+        // Define allowed domains. Replace 'trusted.example.com' with the actual trusted domain(s).
+        var allowedDomains = ['trusted.example.com']; // TODO: Replace with actual trusted domain(s)
+        return allowedDomains.indexOf(parser.hostname) > -1;
+    }
+
+function go() {
 	    var iPos = document.URL.indexOf("url=")+4;
-    	var sDst = document.URL.substring(iPos,document.URL.length); 
+    	var sDst = document.URL.substring(iPos,document.URL.length);
+        if (!validateUrl(sDst)) {
+            alert('Redirection blocked: Untrusted destination.');
+            return;
+        }
         if (window.opener) {
       		window.opener.location.href = sDst;
       		cl();
@@ -26,6 +39,10 @@
 
     var iPos = document.URL.indexOf("url=")+4;
   	var sDst = document.URL.substring(iPos,document.URL.length);
+	if (!validateUrl(sDst)) {
+		alert('Redirection blocked: Untrusted destination.');
+		return;
+	}
     // if redirection is in the application's domain, don't ask for authorization
 	if ( sDst.indexOf("http") == 0 && sDst.indexOf(document.location.hostname) != -1 ) {
 		if (window.opener) {
