@@ -18,6 +18,8 @@ IBM AltoroJ
 
 package com.ibm.security.appscan.altoromutual.util;
 
+import java.sql.PreparedStatement;
+
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.ResultSet;
@@ -214,9 +216,11 @@ public class DBUtil {
 			return false; 
 		
 		Connection connection = getConnection();
-		Statement statement = connection.createStatement();
 		
-		ResultSet resultSet =statement.executeQuery("SELECT COUNT(*)FROM PEOPLE WHERE USER_ID = '"+ user +"' AND PASSWORD='" + password + "'"); /* BAD - user input should always be sanitized */
+		PreparedStatement preparedStatement = connection.prepareStatement("SELECT COUNT(*) FROM PEOPLE WHERE USER_ID = ? AND PASSWORD = ?");
+		preparedStatement.setString(1, user);   // Ensure correct user input binding
+		preparedStatement.setString(2, password);  // Ensure correct password binding
+		ResultSet resultSet = preparedStatement.executeQuery();
 		
 		if (resultSet.next()){
 			
