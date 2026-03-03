@@ -47,7 +47,12 @@
       <td>
         <p>This hyperlink allows you to access a third party website:
         <br /><br />
-        <b><script>document.write(encodeURI(sDst));</script></b>
+        <b><span id="sDstPlaceholder"></span></b>
+<script>
+  // Replace this with proper sanitization if needed
+  var safeDestination = sDst; // Optionally sanitize sDst here
+  document.getElementById('sDstPlaceholder').textContent = safeDestination;
+</script>
         <br /><br />
         Please read the privacy policy of the linked website, which
         may differ from the privacy policy of the Altoro Mutual website.
