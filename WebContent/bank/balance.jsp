@@ -1,7 +1,9 @@
 <%@page import="com.ibm.security.appscan.altoromutual.model.Transaction"%>
 <%@page import="com.ibm.security.appscan.altoromutual.util.DBUtil"%>
+<%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
 <%@ page language="java" contentType="text/html; charset=ISO-8859-1"
     pageEncoding="ISO-8859-1"%>
+<%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
 
 <%
 /**
@@ -86,13 +88,13 @@ IBM AltoroJ
 		        <tr>
 		          <td>Ending balance as of <%= new SimpleDateFormat().format(new java.util.Date()) %>
 		          </td>
-		          <td align="right"><% out.println(balance); %></td>
+		          <td align="right"><c:out value="${balance}"/></td>
 		        </tr>
 			        <tr>
 		          <td>Available balance
 		          </td>
 		          <td align="right">
-		            <% out.println(balance); %></td>
+		            <c:out value="${balance}"/></td>
 		        </tr>
 		      </table>
 		    </td>
